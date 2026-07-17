@@ -1,0 +1,6 @@
+{
+  "name": "Aurora Hypercar Banner",
+  "description": "A high-fidelity representation of the Aurora X1 futuristic hypercar banner, customized with a plain black background, DM Sans typography, and all white elements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
