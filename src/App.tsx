@@ -1,3 +1,5 @@
+
+import HeroCanvas from "./components/HeroCanvas";
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, Brain, Zap, Globe, Car, Gauge, Timer, Route, BatteryCharging, Hexagon, Cpu, Layers, Mic, Sparkles, Armchair, Volume2, Fingerprint, Mail, Github, Instagram, Twitter, Youtube, Linkedin } from "lucide-react";
@@ -11,30 +13,29 @@ export default function App() {
   const [subscribed, setSubscribed] = useState(false);
 
   return (
-    <div 
+    <div
       className="min-h-screen bg-black text-white font-sans flex flex-col overflow-x-hidden select-none relative"
       id="app-container"
     >
-      {/* Background pure black solid color */}
-      <div className="absolute inset-0 bg-black -z-50" />
+      <HeroCanvas />
 
       {/* SECTION 1: FIRST FOLD (BANNER) */}
-      <div className="min-h-screen flex flex-col justify-between relative" id="first-fold">
+      <div className="min-h-screen flex flex-col justify-between relative z-10" id="first-fold">
         {/* 1. Brand Header */}
-        <header 
+        <header
           className="w-full max-w-7xl mx-auto px-6 pt-8 pb-4 flex items-center justify-between relative z-40 shrink-0"
           id="app-header"
         >
           {/* Logo Left */}
-          <div 
+          <div
             className="flex items-center gap-3 cursor-pointer group"
             onClick={() => window.location.reload()}
             id="logo-brand"
           >
-            <svg 
-              className="w-7 h-7 text-white transition-transform group-hover:scale-105 duration-300" 
-              viewBox="0 0 100 100" 
-              fill="none" 
+            <svg
+              className="w-7 h-7 text-white transition-transform group-hover:scale-105 duration-300"
+              viewBox="0 0 100 100"
+              fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
               <path d="M50 15L85 80H70L50 42L30 80H15L50 15Z" fill="currentColor" />
@@ -56,7 +57,7 @@ export default function App() {
         </header>
 
         {/* 2. Main Content Container - Pure Typographic First-Fold Layout */}
-        <main 
+        <main
           className="flex-1 w-full max-w-7xl mx-auto px-6 flex flex-col justify-center items-center relative z-10 overflow-hidden"
           id="main-content"
         >
@@ -70,7 +71,7 @@ export default function App() {
             {/* Upper Group: Tagline and Heading (moved slightly upward) */}
             <div className="flex flex-col items-center space-y-6 md:space-y-8 mb-16 md:mb-24">
               {/* Tag Line */}
-              <p 
+              <p
                 className="text-[10px] md:text-xs font-sans tracking-[0.45em] text-white font-semibold text-center uppercase"
                 id="tagline-ai"
               >
@@ -78,7 +79,7 @@ export default function App() {
               </p>
 
               {/* Core Title */}
-              <h1 
+              <h1
                 className="text-center text-white font-sans font-black tracking-tight uppercase leading-[1.05] flex flex-col"
                 id="main-title"
               >
@@ -94,7 +95,7 @@ export default function App() {
             {/* Lower Group: Description and Categories (moved slightly downward) */}
             <div className="flex flex-col items-center space-y-8 md:space-y-10">
               {/* Dynamic Description Text */}
-              <p 
+              <p
                 className="text-sm md:text-base max-w-2xl mx-auto text-white/80 leading-relaxed text-center font-sans tracking-wide px-4"
                 id="desc-paragraph"
               >
@@ -102,7 +103,7 @@ export default function App() {
               </p>
 
               {/* Core Categories */}
-              <div 
+              <div
                 className="text-[10px] md:text-xs uppercase tracking-[0.22em] text-white/70 flex flex-wrap justify-center items-center gap-x-6 gap-y-3 max-w-3xl mx-auto font-sans"
                 id="categories-list"
               >
@@ -119,7 +120,7 @@ export default function App() {
         </main>
 
         {/* 3. Bottom CTA Action Area - Placed as the clean anchor point at the bottom of first fold */}
-        <footer 
+        <footer
           className="w-full max-w-7xl mx-auto px-6 pb-12 pt-4 flex flex-col items-center justify-center relative z-20 shrink-0"
           id="app-footer"
         >
@@ -142,12 +143,12 @@ export default function App() {
       </div>
 
       {/* SECTION 2: SECOND FOLD (TECHNOLOGY SECTION - BALANCED FULL-WIDTH LAYOUT) */}
-      <section 
-        className="w-full border-t border-white/5 py-24 md:py-36 relative bg-black" 
+      <section
+        className="w-full border-t border-white/5 py-24 md:py-36 relative z-10 bg-transparent"
         id="technology-section"
       >
         <div className="max-w-7xl mx-auto px-6 flex flex-col items-center">
-          
+
           {/* Header category with clean styling */}
           <div className="flex items-center gap-3 justify-center mb-5" id="tech-header-tag">
             <span className="w-6 h-[1px] bg-white/20" />
@@ -169,9 +170,9 @@ export default function App() {
 
           {/* The 4 Premium Cards Grid - Symmetrical 4-column layout on desktop */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full" id="tech-cards-grid">
-            
+
             {/* Card 1: AI CO-PILOT */}
-            <div 
+            <div
               className="group border border-white/10 hover:border-white/30 transition-all duration-500 rounded-2xl bg-white/[0.03] backdrop-blur-md shadow-[inset_0_1px_1px_0_rgba(255,255,255,0.05)] p-8 flex flex-col items-center justify-center text-center min-h-[300px] md:min-h-[350px] space-y-6 relative overflow-hidden"
               id="tech-card-ai"
             >
@@ -191,7 +192,7 @@ export default function App() {
             </div>
 
             {/* Card 2: INFINITE ENERGY */}
-            <div 
+            <div
               className="group border border-white/10 hover:border-white/30 transition-all duration-500 rounded-2xl bg-white/[0.03] backdrop-blur-md shadow-[inset_0_1px_1px_0_rgba(255,255,255,0.05)] p-8 flex flex-col items-center justify-center text-center min-h-[300px] md:min-h-[350px] space-y-6 relative overflow-hidden"
               id="tech-card-energy"
             >
@@ -211,7 +212,7 @@ export default function App() {
             </div>
 
             {/* Card 3: CONNECTED ECOSYSTEM */}
-            <div 
+            <div
               className="group border border-white/10 hover:border-white/30 transition-all duration-500 rounded-2xl bg-white/[0.03] backdrop-blur-md shadow-[inset_0_1px_1px_0_rgba(255,255,255,0.05)] p-8 flex flex-col items-center justify-center text-center min-h-[300px] md:min-h-[350px] space-y-6 relative overflow-hidden"
               id="tech-card-ecosystem"
             >
@@ -231,7 +232,7 @@ export default function App() {
             </div>
 
             {/* Card 4: AUTONOMOUS INTELLIGENCE */}
-            <div 
+            <div
               className="group border border-white/10 hover:border-white/30 transition-all duration-500 rounded-2xl bg-white/[0.03] backdrop-blur-md shadow-[inset_0_1px_1px_0_rgba(255,255,255,0.05)] p-8 flex flex-col items-center justify-center text-center min-h-[300px] md:min-h-[350px] space-y-6 relative overflow-hidden"
               id="tech-card-autonomous"
             >
@@ -255,8 +256,8 @@ export default function App() {
       </section>
 
       {/* SECTION 3: THIRD FOLD (VEHICLE SHOWCASE SPECIFICATIONS SECTION) */}
-      <section 
-        className="w-full border-t border-white/5 py-24 md:py-36 relative bg-black overflow-hidden" 
+      <section
+        className="w-full border-t border-white/5 py-24 md:py-36 relative z-10 bg-transparent overflow-hidden"
         id="specs-showcase-section"
       >
         {/* Decorative subtle ambient lights */}
@@ -278,7 +279,7 @@ export default function App() {
 
           {/* Section Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
+
             {/* LEFT COLUMN: Title, List & Quote */}
             <div className="lg:col-span-6 flex flex-col justify-between h-full space-y-12 md:space-y-16" id="specs-left-column">
               <div>
@@ -286,10 +287,10 @@ export default function App() {
                   ENGINEERED <br />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white/95 to-blue-400">WITHOUT LIMITS</span>
                 </h2>
-                
+
                 {/* Thin glowing rule */}
                 <div className="w-32 h-[1px] bg-gradient-to-r from-blue-500 via-blue-400/50 to-transparent mb-10 shadow-[0_1px_5px_rgba(59,130,246,0.3)]" />
-                
+
                 <div className="space-y-4 text-sm md:text-base text-white/60 font-sans tracking-wide leading-relaxed" id="specs-highlights">
                   <p className="flex items-center gap-3">
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-500/80 shadow-[0_0_8px_rgba(59,130,246,0.5)]" />
@@ -320,7 +321,7 @@ export default function App() {
 
             {/* RIGHT COLUMN: Premium Glassmorphic Specifications Card */}
             <div className="lg:col-span-6 flex justify-end w-full" id="specs-right-column">
-              <div 
+              <div
                 className="w-full max-w-xl border border-white/15 rounded-3xl bg-white/[0.03] backdrop-blur-2xl shadow-[inset_0_1.5px_2px_0_rgba(255,255,255,0.08),0_25px_50px_-12px_rgba(0,0,0,0.8)] p-8 md:p-10 flex flex-col space-y-8 relative overflow-hidden"
                 id="specs-glass-card"
               >
@@ -337,7 +338,7 @@ export default function App() {
 
                 {/* Specification List */}
                 <div className="flex flex-col divide-y divide-white/5" id="specs-list">
-                  
+
                   {/* Spec 1: Acceleration */}
                   <div className="py-4 md:py-5 flex items-center gap-6 group" id="spec-acceleration">
                     <div className="p-3.5 bg-white/[0.04] border border-white/10 rounded-xl text-white group-hover:scale-105 group-hover:bg-white/[0.08] group-hover:border-white/20 shadow-[inset_0_1px_1px_0_rgba(255,255,255,0.05)] transition-all duration-300 shrink-0">
@@ -437,8 +438,8 @@ export default function App() {
       </section>
 
       {/* SECTION 4: FOURTH FOLD (SMART INTERIOR SECTION) */}
-      <section 
-        className="w-full border-t border-white/5 py-24 md:py-36 relative bg-black overflow-hidden" 
+      <section
+        className="w-full border-t border-white/5 py-24 md:py-36 relative z-10 bg-transparent overflow-hidden"
         id="smart-interior-section"
       >
         {/* Decorative subtle ambient lights */}
@@ -460,7 +461,7 @@ export default function App() {
 
           {/* Section Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            
+
             {/* LEFT COLUMN: Title, Description, and Feature Cards */}
             <div className="lg:col-span-6 flex flex-col justify-between space-y-12" id="interior-left-column">
               <div>
@@ -468,17 +469,17 @@ export default function App() {
                   YOUR PERSONAL <br />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white/95 to-blue-400">DIGITAL SANCTUARY</span>
                 </h2>
-                
+
                 {/* Thin glowing rule */}
                 <div className="w-32 h-[1px] bg-gradient-to-r from-blue-500 via-blue-400/50 to-transparent mb-10 shadow-[0_1px_5px_rgba(59,130,246,0.3)]" />
-                
+
                 <p className="text-sm md:text-base text-white/60 font-sans tracking-wide leading-relaxed mb-12 max-w-xl" id="interior-highlights-text">
                   An interior where technology disappears and the experience takes over. Every detail responds naturally to your presence.
                 </p>
 
                 {/* 3x2 Grid of premium features */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4" id="interior-features-grid">
-                  
+
                   {/* Feature 1 */}
                   <div className="group border border-white/15 rounded-2xl bg-white/[0.03] backdrop-blur-xl shadow-[inset_0_1.5px_1.5px_0_rgba(255,255,255,0.08),0_8px_24px_rgba(0,0,0,0.4)] p-5 flex flex-col items-center text-center justify-center min-h-[165px] hover:border-white/30 hover:bg-white/[0.07] hover:scale-[1.02] transition-all duration-500" id="feat-holographic">
                     <Layers className="w-8 h-8 text-blue-400 stroke-[1.25] mb-3 group-hover:scale-105 transition-transform" />
@@ -552,13 +553,13 @@ export default function App() {
             {/* RIGHT COLUMN: Image & Quote */}
             <div className="lg:col-span-6 flex flex-col items-center w-full" id="interior-right-column">
               {/* Glass container for the generated picture */}
-              <div 
+              <div
                 className="w-full border border-white/15 rounded-3xl bg-white/[0.03] backdrop-blur-2xl p-2.5 shadow-[inset_0_1.5px_2px_0_rgba(255,255,255,0.1),0_20px_50px_rgba(0,0,0,0.7)] overflow-hidden"
                 id="interior-img-wrapper"
               >
-                <img 
-                  src="/src/assets/images/aurora_interior_1784052349344.jpg" 
-                  alt="Aurora X1 Smart Interior Cockpit Sanctuary" 
+                <img
+                  src="/aurora_interior_1784052349344.jpg"
+                  alt="Aurora X1 Smart Interior Cockpit Sanctuary"
                   className="w-full h-auto object-cover rounded-[18px] transition-transform duration-700 hover:scale-[1.02]"
                   referrerPolicy="no-referrer"
                 />
@@ -581,8 +582,8 @@ export default function App() {
       </section>
 
       {/* SECTION 5: DESIGN DETAILS (HIGH-FIDELITY AUTOMOTIVE GRID WITH GLASS EFFECT CARDS) */}
-      <section 
-        className="w-full border-t border-white/5 py-24 md:py-36 relative bg-black overflow-hidden" 
+      <section
+        className="w-full border-t border-white/5 py-24 md:py-36 relative z-10 bg-transparent overflow-hidden"
         id="design-details-section"
       >
         {/* Decorative subtle ambient glows */}
@@ -590,7 +591,7 @@ export default function App() {
         <div className="absolute bottom-10 right-10 w-96 h-96 bg-white/[0.01] rounded-full blur-[120px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-6">
-          
+
           {/* Section Heading matching original design exactly */}
           <div className="text-center mb-16 md:mb-24" id="design-section-header">
             <div className="flex items-center justify-center gap-3 mb-4">
@@ -600,11 +601,11 @@ export default function App() {
               </span>
               <span className="w-8 h-[1px] bg-blue-500/50" />
             </div>
-            
+
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black font-sans uppercase tracking-tight text-white leading-tight mb-6" id="design-main-title">
               DESIGN IN EVERY DETAIL
             </h2>
-            
+
             <p className="text-sm md:text-base text-white/50 font-sans tracking-wide leading-relaxed max-w-2xl mx-auto" id="design-subtitle">
               Every curve. Every light. Every element has a purpose. <br className="hidden sm:inline" />
               Crafted for the future. Designed to stand apart.
@@ -613,12 +614,12 @@ export default function App() {
 
           {/* Design Cards Grid */}
           <div className="flex flex-col space-y-6 md:space-y-8" id="design-cards-container">
-            
+
             {/* Top Row: Cards 01 & 02 */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-              
+
               {/* Card 01: Signature Front Grille */}
-              <div 
+              <div
                 className="border border-white/15 rounded-3xl bg-white/[0.03] backdrop-blur-2xl p-6 md:p-8 shadow-[inset_0_1.5px_2px_0_rgba(255,255,255,0.08),0_20px_50px_rgba(0,0,0,0.7)] hover:border-white/30 hover:bg-white/[0.06] hover:scale-[1.01] transition-all duration-500 overflow-hidden flex flex-col md:flex-row items-center gap-6"
                 id="design-card-01"
               >
@@ -633,11 +634,11 @@ export default function App() {
                     Parametric grille design with active airflow channels that adapt for performance and efficiency.
                   </p>
                 </div>
-                
+
                 <div className="w-full md:w-[220px] lg:w-[240px] aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 shrink-0">
-                  <img 
-                    src="/src/assets/images/design_grille_fixed_1784054139853.jpg" 
-                    alt="Signature Front Grille Detail" 
+                  <img
+                    src="/design_grille_fixed_1784054139853.jpg"
+                    alt="Signature Front Grille Detail"
                     className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                     referrerPolicy="no-referrer"
                   />
@@ -645,7 +646,7 @@ export default function App() {
               </div>
 
               {/* Card 02: Aerodynamic Side Air Intake */}
-              <div 
+              <div
                 className="border border-white/15 rounded-3xl bg-white/[0.03] backdrop-blur-2xl p-6 md:p-8 shadow-[inset_0_1.5px_2px_0_rgba(255,255,255,0.08),0_20px_50px_rgba(0,0,0,0.7)] hover:border-white/30 hover:bg-white/[0.06] hover:scale-[1.01] transition-all duration-500 overflow-hidden flex flex-col md:flex-row items-center gap-6"
                 id="design-card-02"
               >
@@ -660,11 +661,11 @@ export default function App() {
                     Sculpted airflow intakes channel air efficiently to cool the systems and enhance performance.
                   </p>
                 </div>
-                
+
                 <div className="w-full md:w-[220px] lg:w-[240px] aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 shrink-0">
-                  <img 
-                    src="/src/assets/images/design_intake_fixed_1784054155780.jpg" 
-                    alt="Aerodynamic Side Air Intake Detail" 
+                  <img
+                    src="/design_intake_fixed_1784054155780.jpg"
+                    alt="Aerodynamic Side Air Intake Detail"
                     className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                     referrerPolicy="no-referrer"
                   />
@@ -675,9 +676,9 @@ export default function App() {
 
             {/* Middle Row: Cards 03 & 04 */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-              
+
               {/* Card 03: Seamless Rear Light Bar */}
-              <div 
+              <div
                 className="border border-white/15 rounded-3xl bg-white/[0.03] backdrop-blur-2xl p-6 md:p-8 shadow-[inset_0_1.5px_2px_0_rgba(255,255,255,0.08),0_20px_50px_rgba(0,0,0,0.7)] hover:border-white/30 hover:bg-white/[0.06] hover:scale-[1.01] transition-all duration-500 overflow-hidden flex flex-col md:flex-row items-center gap-6"
                 id="design-card-03"
               >
@@ -692,11 +693,11 @@ export default function App() {
                     Full-width LED light bar with AURORA signature illumination for a striking futuristic presence.
                   </p>
                 </div>
-                
+
                 <div className="w-full md:w-[220px] lg:w-[240px] aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 shrink-0">
-                  <img 
-                    src="/src/assets/images/design_rear_fixed_1784054172572.jpg" 
-                    alt="Seamless Rear Light Bar Detail" 
+                  <img
+                    src="/design_rear_fixed_1784054172572.jpg"
+                    alt="Seamless Rear Light Bar Detail"
                     className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                     referrerPolicy="no-referrer"
                   />
@@ -704,7 +705,7 @@ export default function App() {
               </div>
 
               {/* Card 04: Futuristic Wheel Design */}
-              <div 
+              <div
                 className="border border-white/15 rounded-3xl bg-white/[0.03] backdrop-blur-2xl p-6 md:p-8 shadow-[inset_0_1.5px_2px_0_rgba(255,255,255,0.08),0_20px_50px_rgba(0,0,0,0.7)] hover:border-white/30 hover:bg-white/[0.06] hover:scale-[1.01] transition-all duration-500 overflow-hidden flex flex-col md:flex-row items-center gap-6"
                 id="design-card-04"
               >
@@ -719,11 +720,11 @@ export default function App() {
                     Aero-optimized turbine wheels reduce drag while delivering exceptional stability and style.
                   </p>
                 </div>
-                
+
                 <div className="w-full md:w-[220px] lg:w-[240px] aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 shrink-0">
-                  <img 
-                    src="/src/assets/images/design_wheel_fixed_1784054189910.jpg" 
-                    alt="Futuristic Wheel Design Detail" 
+                  <img
+                    src="/design_wheel_fixed_1784054189910.jpg"
+                    alt="Futuristic Wheel Design Detail"
                     className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                     referrerPolicy="no-referrer"
                   />
@@ -733,7 +734,7 @@ export default function App() {
             </div>
 
             {/* Bottom Row: Full Width Card 05 */}
-            <div 
+            <div
               className="border border-white/15 rounded-3xl bg-white/[0.03] backdrop-blur-2xl p-6 md:p-8 lg:p-10 shadow-[inset_0_1.5px_2px_0_rgba(255,255,255,0.08),0_20px_50px_rgba(0,0,0,0.7)] hover:border-white/30 hover:bg-white/[0.06] hover:scale-[1.01] transition-all duration-500 overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
               id="design-card-05"
             >
@@ -748,11 +749,11 @@ export default function App() {
                   Seamless glass canopy blends with the body, offering an open, connected driving experience.
                 </p>
               </div>
-              
+
               <div className="lg:col-span-8 w-full aspect-[21/9] rounded-2xl overflow-hidden border border-white/10">
-                <img 
-                  src="/src/assets/images/design_canopy_fixed_1784054206173.jpg" 
-                  alt="Panoramic Glass Canopy Detail" 
+                <img
+                  src="/design_canopy_fixed_1784054206173.jpg"
+                  alt="Panoramic Glass Canopy Detail"
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                   referrerPolicy="no-referrer"
                 />
@@ -765,8 +766,8 @@ export default function App() {
       </section>
 
       {/* SECTION 5: FOOTER (BRAND NEW HIGH-FIDELITY FOOTER WITH GLASS EFFECT CARDS) */}
-      <footer 
-        className="w-full bg-black border-t border-white/5 pt-24 pb-16 relative overflow-hidden" 
+      <footer
+        className="w-full bg-transparent z-10 border-t border-white/5 pt-24 pb-16 relative overflow-hidden"
         id="main-site-footer"
       >
         {/* Subtle top ambient glowing light bar */}
@@ -774,10 +775,10 @@ export default function App() {
         <div className="absolute bottom-0 left-1/3 w-96 h-96 bg-blue-500/[0.02] rounded-full blur-[150px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-6">
-          
+
           {/* 5-Column Navigation Grid + Brand Panel */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-20">
-            
+
             {/* BRAND PANEL - COLUMN 1 */}
             <div className="lg:col-span-3 flex flex-col space-y-6" id="footer-brand-column">
               <div className="flex items-center gap-3">
@@ -786,11 +787,11 @@ export default function App() {
                 </svg>
                 <span className="text-xl font-sans font-black tracking-[0.25em] text-white">AURORA</span>
               </div>
-              
+
               <div className="text-blue-400 font-bold tracking-[0.18em] uppercase text-[10px] md:text-xs font-sans">
                 REDEFINING MOBILITY FOR TOMORROW.
               </div>
-              
+
               <p className="text-white/50 text-xs leading-relaxed max-w-xs font-sans font-light">
                 Aurora Motors is an innovation-driven automotive company building the future of intelligent, sustainable and luxury mobility.
               </p>
@@ -827,8 +828,8 @@ export default function App() {
                   <ul className="flex flex-col space-y-2.5">
                     {col.links.map((link, lIdx) => (
                       <li key={lIdx}>
-                        <a 
-                          href="#" 
+                        <a
+                          href="#"
                           className="text-white/40 hover:text-blue-400 text-xs transition-colors duration-200 font-sans font-medium"
                           onClick={(e) => e.preventDefault()}
                         >
@@ -844,7 +845,7 @@ export default function App() {
           </div>
 
           {/* STAY AHEAD OF THE FUTURE: Glassmorphic Newsletter and Social Follow Card */}
-          <div 
+          <div
             className="border border-white/10 rounded-2xl bg-white/[0.02] backdrop-blur-xl p-8 md:p-10 shadow-[inset_0_1.5px_1.5px_0_rgba(255,255,255,0.08),0_15px_35px_rgba(0,0,0,0.5)] flex flex-col lg:flex-row items-center justify-between gap-8 mb-16"
             id="footer-subscription-glass-card"
           >
@@ -864,7 +865,7 @@ export default function App() {
             </div>
 
             {/* Middle: Premium Email Input form with subtle glass borders */}
-            <form 
+            <form
               onSubmit={(e) => {
                 e.preventDefault();
                 if (email.trim()) {
@@ -876,8 +877,8 @@ export default function App() {
               className="flex items-center w-full lg:max-w-md border border-white/10 rounded-xl bg-black/40 p-1.5 focus-within:border-blue-500/50 transition-colors"
               id="sub-form"
             >
-              <input 
-                type="email" 
+              <input
+                type="email"
                 placeholder={subscribed ? "Thank you for subscribing!" : "Enter your email"}
                 disabled={subscribed}
                 value={email}
@@ -885,8 +886,8 @@ export default function App() {
                 className="flex-1 bg-transparent px-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none font-sans"
                 required
               />
-              <button 
-                type="submit" 
+              <button
+                type="submit"
                 className="px-6 py-2.5 border border-white/10 hover:border-white/20 bg-white/[0.03] hover:bg-white/[0.08] text-white rounded-lg uppercase text-[10px] tracking-[0.15em] font-semibold transition-all duration-300 flex items-center gap-2 group cursor-pointer shrink-0"
               >
                 <span>{subscribed ? "SUBSCRIBED" : "SUBSCRIBE"}</span>
@@ -907,7 +908,7 @@ export default function App() {
                   { icon: <Youtube className="w-4 h-4" />, url: "https://youtube.com" },
                   { icon: <Linkedin className="w-4 h-4" />, url: "https://linkedin.com" }
                 ].map((social, idx) => (
-                  <a 
+                  <a
                     key={idx}
                     href={social.url}
                     target="_blank"
@@ -924,7 +925,7 @@ export default function App() {
 
           {/* Bottom Copyright and legal links */}
           <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-6" id="footer-bottom-row">
-            
+
             {/* Left Copyright */}
             <p className="text-[10px] md:text-xs font-sans text-white/30 tracking-wide order-3 md:order-1 text-center md:text-left">
               &copy; 2035 Aurora Motors. All rights reserved.
@@ -934,7 +935,7 @@ export default function App() {
             <div className="flex items-center justify-center order-1 md:order-2 shrink-0 w-full md:w-auto relative" id="brand-center-piece">
               {/* Left glowing line */}
               <div className="hidden md:block w-32 h-[1px] bg-gradient-to-r from-transparent via-blue-500/30 to-blue-500/60" />
-              
+
               {/* Shield wrapper for Logo */}
               <div className="mx-6 p-2 border border-white/10 rounded-xl bg-white/[0.02] backdrop-blur-md shadow-[inset_0_1px_1px_0_rgba(255,255,255,0.05),0_0_15px_rgba(59,130,246,0.2)] text-white flex items-center justify-center hover:border-white/30 transition-colors duration-300">
                 <svg className="w-4 h-4 text-white" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -963,9 +964,9 @@ export default function App() {
       {/* Interactive Specs Detail Overlay */}
       <AnimatePresence>
         {isSpecsOpen && (
-          <SpecsPanel 
-            isOpen={isSpecsOpen} 
-            onClose={() => setIsSpecsOpen(false)} 
+          <SpecsPanel
+            isOpen={isSpecsOpen}
+            onClose={() => setIsSpecsOpen(false)}
           />
         )}
       </AnimatePresence>
